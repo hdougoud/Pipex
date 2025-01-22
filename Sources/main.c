@@ -6,7 +6,7 @@
 /*   By: hdougoud <hdougoud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:23:44 by hdougoud          #+#    #+#             */
-/*   Updated: 2025/01/21 18:34:08 by hdougoud         ###   ########.fr       */
+/*   Updated: 2025/01/22 10:54:48 by hdougoud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,14 @@ int main(int argc, char **argv, char **envp)
 {
 	t_path	path;
 
-	if (argc < 4)
-	{
-		ft_putendl_fd("Error not enough args", 2);
-		exit(EXIT_FAILURE);
-	}
+	if (argc < 5)
+		show_error(&path, "Not enough args");
 	if (ft_strncmp(argv[1], "here_doc", 8) == 0)
+	{
+		if (argc < 6)
+			show_error(&path, "Not enough args");
 		init_struct(&path, argc, argv, 1);
+	}
 	else
 		init_struct(&path, argc, argv, 0);
 	path.path = get_path(&path, envp, argv, argc);
