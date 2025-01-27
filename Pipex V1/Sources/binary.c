@@ -6,7 +6,7 @@
 /*   By: hdougoud <hdougoud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:46:36 by hdougoud          #+#    #+#             */
-/*   Updated: 2025/01/27 10:10:07 by hdougoud         ###   ########.fr       */
+/*   Updated: 2025/01/27 14:47:51 by hdougoud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,10 +41,8 @@ static char	*get_binary(t_path *path, char *cmd)
 void	get_cmd(t_path *path, int argc, char **argv)
 {
 	int	i;
-	int	j;
 
 	i = 0;
-	j = 0;
 	while (i < argc - 3)
 	{
 		if (!path || !path->cmd)
