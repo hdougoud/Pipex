@@ -6,7 +6,7 @@
 /*   By: hdougoud <hdougoud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 16:10:39 by hdougoud          #+#    #+#             */
-/*   Updated: 2025/01/27 16:46:34 by hdougoud         ###   ########.fr       */
+/*   Updated: 2025/01/27 18:19:04 by hdougoud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,9 @@ void	free_struct(t_path *path)
 		free_tab(path->binary);
 	while (path->cmd[i])
 		free_tab(path->cmd[i++]);
+	if (path->fd_1 > 0)
+		close(path->fd_1);
+	if (path->fd_2 > 0)
+		close(path->fd_2);
 	return ;
 }
