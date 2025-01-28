@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hayden <hayden@student.42.fr>              +#+  +:+       +#+        */
+/*   By: hdougoud <hdougoud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 12:06:11 by hdougoud          #+#    #+#             */
-/*   Updated: 2025/01/28 00:07:04 by hayden           ###   ########.fr       */
+/*   Updated: 2025/01/28 13:39:46 by hdougoud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,6 @@ void	show_error(t_path *path, char *str)
 
 void	check_args(t_path *path, int argc, char **argv)
 {
-	if (argc != 5)
-	{
-		ft_putendl_fd(COLOR_RED"Wrong args numbers"COLOR_RESET, 2);
-		exit(EXIT_FAILURE);
-	}
 	path->fd_1 = open(argv[1], O_RDONLY);
 	if (path->fd_1 == -1)
 		show_error(path, "Open fd_1 failed");
@@ -57,9 +52,14 @@ int	main(int argc, char **argv, char **envp)
 {
 	t_path	path;
 
+	if (argc != 5)
+	{
+		ft_putendl_fd(COLOR_RED"Wrong args numbers"COLOR_RESET, 2);
+		exit(EXIT_FAILURE);
+	}
 	init_struct(&path);
 	check_args(&path, argc, argv);
-	path.path = get_all_path(&path, argc, argv, envp);
+	path.path = get_all_path(&path, envp);
 	get_cmd(&path, argv);
 	pipex(&path);
 	exit(EXIT_SUCCESS);

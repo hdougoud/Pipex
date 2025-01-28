@@ -1,6 +1,6 @@
 NAME	= pipex
 CC		= gcc
-CFLAGS	= #-Wall -Werror -Wextra
+CFLAGS	= -Wall -Werror -Wextra
 
 BNS_DIR	= Sources_Bonus/
 BNS		= main_bonus.c \

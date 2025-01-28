@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hayden <hayden@student.42.fr>              +#+  +:+       +#+        */
+/*   By: hdougoud <hdougoud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/27 12:06:11 by hdougoud          #+#    #+#             */
-/*   Updated: 2025/01/28 00:08:27 by hayden           ###   ########.fr       */
+/*   Updated: 2025/01/28 13:43:46 by hdougoud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static void	init_struct(t_path *path, int argc)
 		show_error(path, "Malloc path->binary failed");
 }
 
-void	check_args(t_path *path, int argc, char **argv)
+static void	check_args(t_path *path, int argc, char **argv)
 {
 	if (path->here_doc == 0)
 	{
@@ -58,8 +58,7 @@ void	check_args(t_path *path, int argc, char **argv)
 	}
 }
 
-
-void here_docs(t_path *path, char **argv, int argc)
+static void	here_docs(t_path *path, char **argv, int argc)
 {
 	if (argc < 2)
 	{
@@ -84,8 +83,8 @@ int	main(int argc, char **argv, char **envp)
 	here_docs(&path, argv, argc);
 	init_struct(&path, argc);
 	check_args(&path, argc, argv);
-	path.path = get_all_path(&path, argc, argv, envp);
+	path.path = get_all_path(&path, envp);
 	get_cmd(&path, argv);
-	pipex(&path, argv);
+	pipex(&path);
 	exit(EXIT_SUCCESS);
 }

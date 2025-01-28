@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   binary.c                                           :+:      :+:    :+:   */
+/*   binary_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hdougoud <hdougoud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 19:32:27 by hdougoud          #+#    #+#             */
-/*   Updated: 2025/01/27 18:21:51 by hdougoud         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:38:56 by hdougoud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	get_cmd(t_path *path, char **argv)
 	path->binary[i] = NULL;
 }
 
-char	**get_all_path(t_path *path, int argc, char **argv, char **envp)
+char	**get_all_path(t_path *path, char **envp)
 {
 	int		i;
 	char	*env;

@@ -6,7 +6,7 @@
 /*   By: hdougoud <hdougoud@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 16:22:55 by hdougoud          #+#    #+#             */
-/*   Updated: 2025/01/27 16:47:26 by hdougoud         ###   ########.fr       */
+/*   Updated: 2025/01/28 13:39:37 by hdougoud         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,6 @@ void	free_struct(t_path *path);
 void	get_cmd(t_path *path, char **argv);
 void	show_error(t_path *path, char *str);
 
-char	**get_all_path(t_path *path, int argc, char **argv, char **envp);
+char	**get_all_path(t_path *path, char **envp);
 
 #endif
